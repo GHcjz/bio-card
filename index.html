@@ -15,10 +15,10 @@
   color-scheme:light dark;
   --paper:#f7f2e6;
   --desk:#ded4bf;
-  --ink:#25241d;
-  --soft:#6d6757;
-  --line:#cec3a7;
-  --green:#3c6849;
+  --ink:#23221c;
+  --soft:#6e6858;
+  --line:#cbc0a4;
+  --green:#3d6a4d;
   --mono:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
   --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,ui-serif,serif;
 }
@@ -27,45 +27,56 @@ body{
   min-height:100vh;
   display:flex;justify-content:center;align-items:flex-start;
   padding:
-    max(clamp(14px,4vw,56px), env(safe-area-inset-top, 0px))
+    max(clamp(16px,4.2vw,64px), env(safe-area-inset-top, 0px))
     max(clamp(12px,5vw,52px), env(safe-area-inset-right, 0px))
-    max(clamp(14px,4vw,56px), env(safe-area-inset-bottom, 0px))
+    max(clamp(16px,4.2vw,64px), env(safe-area-inset-bottom, 0px))
     max(clamp(12px,5vw,52px), env(safe-area-inset-left, 0px));
   background:var(--desk);
   color:var(--ink);
   font-family:var(--serif);
-  line-height:1.92;
+  line-height:1.95;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 
 /* ---------- 纸张 ---------- */
 .sheet{
   position:relative;
-  width:min(660px,100%);
-  padding:clamp(26px,6vw,58px) clamp(22px,6vw,60px) clamp(30px,6vw,64px);
+  width:min(600px,100%);
+  padding:clamp(30px,6.5vw,66px) clamp(24px,6.5vw,60px) clamp(34px,7vw,72px);
   background:var(--paper);
   border-radius:2px;
   overflow:hidden;
   box-shadow:
-    0 1px 0 rgba(255,255,255,.55) inset,
+    0 1px 0 rgba(255,255,255,.6) inset,
     0 2px 4px rgba(70,58,36,.10),
-    0 22px 44px -22px rgba(60,48,26,.55);
+    0 26px 52px -26px rgba(60,48,26,.55);
 }
 .sheet::before{
-  content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
+  content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;
   background-image:
-    linear-gradient(to right,rgba(96,84,56,.075) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(96,84,56,.075) 1px,transparent 1px);
+    linear-gradient(to right,rgba(96,84,56,.07) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(96,84,56,.07) 1px,transparent 1px);
   background-size:26px 26px;
-  opacity:.85;
 }
 .sheet::after{
-  content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
+  content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:3;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity:.05;
+  opacity:.045;
   mix-blend-mode:multiply;
 }
-.sheet > *{position:relative;z-index:1}
+.sheet > .head,
+.sheet > .record,
+.sheet > .letter,
+.sheet > .egg{position:relative;z-index:2}
+
+/* ---------- 中缝螺旋 ---------- */
+.spine{
+  position:absolute;top:0;left:50%;width:150px;height:100%;
+  margin-left:-75px;pointer-events:none;z-index:1;
+  color:var(--green);opacity:.13;overflow:hidden;
+}
+.spine svg{display:block;width:100%;height:100%}
 
 /* ---------- 抬头 ---------- */
 .eyebrow{
@@ -76,93 +87,89 @@ body{
   text-transform:uppercase;
 }
 h1{
-  margin:.55em 0 .1em;
-  font-size:clamp(27px,7.4vw,40px);
+  margin:.62em 0 .1em;
+  font-size:clamp(30px,8.4vw,44px);
   font-weight:600;
   letter-spacing:.3em;
   text-indent:.3em;
+  line-height:1.25;
 }
-.helix-wrap{
-  color:var(--green);
-  opacity:.6;
-  margin:.35em 0 .1em;
-  max-width:480px;
+.helix-preview{
+  width:min(300px,72%);
+  color:var(--green);opacity:.55;
+  margin:.6em 0 .2em;
 }
-.helix-wrap svg{display:block;width:100%;height:auto}
-#helix path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease forwards .15s}
-@keyframes draw{to{stroke-dashoffset:0}}
+.helix-preview svg{display:block;width:100%;height:auto}
 .no{
   font:500 11.5px/1 var(--mono);
   letter-spacing:.2em;
   color:var(--soft);
-  margin-top:.25em;
+  margin-top:1.1em;
 }
 .no b{font-weight:600;color:var(--ink)}
 
 /* ---------- 记录表 ---------- */
 .record{
-  margin-top:clamp(22px,5vw,36px);
+  margin-top:clamp(26px,5.5vw,40px);
   border-top:1px solid var(--line);
 }
 .row{
   display:grid;
-  grid-template-columns:5.6em 1fr;
-  gap:10px;
+  grid-template-columns:5.8em 1fr;
+  gap:12px;
   align-items:baseline;
-  padding:.55em 0;
-  border-bottom:1px dashed rgba(150,136,105,.45);
+  padding:.62em 0;
+  border-bottom:1px dashed rgba(150,136,105,.42);
   font-family:var(--mono);
   font-size:clamp(12px,3.3vw,13.5px);
-  line-height:1.7;
+  line-height:1.75;
 }
 .row dt{color:var(--soft);letter-spacing:.1em}
-.row dd{color:var(--ink);min-height:1.7em;word-break:break-word}
+.row dd{color:var(--ink);min-height:1.75em;word-break:break-word}
 .row.result{border-bottom:none}
 .row.result dd{color:var(--green)}
 #result.done .ok{font-weight:600}
 .cursor{
   display:inline-block;width:.55em;height:1.05em;
-  margin-left:.1em;vertical-align:-.16em;
+  margin-left:.1em;vertical-align:-.15em;
   background:var(--ink);
   animation:blink 1.05s steps(1) infinite;
 }
 @keyframes blink{50%{opacity:0}}
 
 /* ---------- 正文 ---------- */
-.letter{
-  margin-top:clamp(30px,6vw,48px);
-  font-size:clamp(15px,4.1vw,16.5px);
-  letter-spacing:.01em;
+.letter{margin-top:clamp(34px,7vw,58px)}
+.para{
+  margin:0 0 clamp(20px,4.4vw,30px);
+  font-size:clamp(16px,4.25vw,17.5px);
+  line-height:2.02;
+  letter-spacing:.012em;
 }
-.letter p{margin-bottom:1.12em}
-.letter p:last-child{margin-bottom:0}
+.para.lead{
+  font-size:clamp(19px,5.2vw,22px);
+  line-height:1.8;
+  letter-spacing:.05em;
+  margin-bottom:clamp(26px,5.6vw,38px);
+}
+.para.last{margin-bottom:0}
 
-html.js .reveal{opacity:0;transform:translateY(14px)}
-html.js body.done .reveal{
+html.js .para{opacity:0;transform:translateY(20px)}
+html.js .para.in{
   opacity:1;transform:none;
-  transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);
+  transition:opacity .9s cubic-bezier(.22,.68,.24,1),transform .9s cubic-bezier(.22,.68,.24,1);
 }
-body.done .reveal:nth-of-type(1){transition-delay:.05s}
-body.done .reveal:nth-of-type(2){transition-delay:.22s}
-body.done .reveal:nth-of-type(3){transition-delay:.42s}
-body.done .reveal:nth-of-type(4){transition-delay:.66s}
-body.done .reveal:nth-of-type(5){transition-delay:.86s}
-body.done .reveal:nth-of-type(6){transition-delay:1.06s}
-body.done .reveal:nth-of-type(7){transition-delay:1.3s}
 
 .sign{
-  margin-top:1.9em;
-  display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;
-  gap:.4em .9em;
-  font-size:.94em;
+  margin-top:clamp(30px,6vw,46px);
+  display:flex;flex-direction:column;align-items:flex-end;gap:.3em;
 }
-.sign span{letter-spacing:.08em;white-space:nowrap}
-.sign small{font:500 11px/1 var(--mono);color:var(--soft);letter-spacing:.14em}
+.sign .name{letter-spacing:.12em;font-size:clamp(15px,4vw,16px)}
+.sign .date{font:500 11px/1 var(--mono);color:var(--soft);letter-spacing:.16em}
 
 /* ---------- 彩蛋 ---------- */
 .egg{
-  margin-top:clamp(34px,7vw,54px);
-  padding-top:18px;
+  margin-top:clamp(40px,8vw,64px);
+  padding-top:20px;
   border-top:1px dashed rgba(150,136,105,.5);
   font-family:var(--mono);
   font-size:11.5px;
@@ -171,78 +178,59 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
 }
 .egg .hint{letter-spacing:.06em}
 .seq{
-  margin-top:8px;
+  margin-top:9px;
   letter-spacing:.16em;
   color:var(--green);
   cursor:pointer;
   -webkit-user-select:none;user-select:none;
   -webkit-tap-highlight-color:transparent;
-  transition:opacity .3s;
 }
-.seq span{
-  display:inline-block;
-  transition:opacity .45s,color .45s,text-shadow .45s;
-}
-.seq:hover span{opacity:.75}
-.seq span.lit{color:var(--green);text-shadow:0 0 12px rgba(60,104,73,.35);opacity:1}
+.seq span{display:inline-block;transition:opacity .45s,text-shadow .45s}
+.seq span.lit{text-shadow:0 0 12px rgba(61,106,77,.35)}
 .out{
-  margin-top:10px;
+  margin-top:11px;
   color:var(--ink);
   letter-spacing:.22em;
   font-size:13px;
   min-height:1.9em;
   white-space:pre;
 }
-.out.big{color:var(--green);font-weight:600;letter-spacing:.3em}
-.note{margin-top:6px;opacity:.85;font-size:10.5px;letter-spacing:.04em}
-
-@media (prefers-reduced-motion:reduce){
-  html.js .reveal{opacity:1;transform:none}
-  #helix path{stroke-dashoffset:0;animation:none}
+.out.big{color:var(--green);font-weight:600;letter-spacing:.34em;font-size:15px}
+.note{margin-top:7px;opacity:.85;font-size:10.5px;letter-spacing:.04em}
+.egg-count{
+  display:block;margin-top:10px;font-size:10px;
+  letter-spacing:.3em;color:var(--soft);opacity:.7;
 }
 
-/* 鸿蒙/微信深色模式：声明 color-scheme 后不再被强制反色，
-   这里再显式钉一遍颜色，确保纸还是米色的纸 */
+/* ---------- 状态 ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.js .para{opacity:1;transform:none}
+  .cursor{animation:none}
+}
 @media (prefers-color-scheme:dark){
   body{background:var(--desk);color:var(--ink)}
   .sheet{background:var(--paper)}
 }
-
-/* 矮视口：折叠屏内屏横握（如 16:10，视口约 650×410）*/
-@media (max-height:580px){
-  body{padding-top:12px;padding-bottom:12px;align-items:flex-start}
-  .sheet{padding-top:20px;padding-bottom:24px}
-  h1{margin:.28em 0 0;font-size:26px;letter-spacing:.24em;text-indent:.24em}
-  .helix-wrap{max-width:300px;margin:.15em 0 0;opacity:.5}
-  .record{margin-top:14px}
-  .row{padding:.42em 0}
-  .letter{margin-top:20px;line-height:1.82}
-  .letter p{margin-bottom:.86em}
-  .sign{margin-top:1.2em}
-  .egg{margin-top:24px;padding-top:14px}
-}
-
-/* 极窄：分屏 / 外屏预览 */
 @media (max-width:360px){
-  .row{grid-template-columns:4.9em 1fr;gap:8px}
+  .row{grid-template-columns:5.1em 1fr;gap:9px}
   h1{letter-spacing:.2em;text-indent:.2em}
-  .letter{font-size:14.5px}
-  .sign{flex-direction:column;align-items:flex-end;gap:.2em}
 }
 @media print{
   body{background:#fff;padding:0}
   .sheet{box-shadow:none;width:100%}
-  .sheet::before,.sheet::after{display:none}
+  .sheet::before,.sheet::after,.spine{display:none}
 }
 </style>
 </head>
 <body>
 <main class="sheet" role="main">
 
+  <div class="spine" aria-hidden="true"><svg id="spineSvg" viewBox="0 0 150 1000" preserveAspectRatio="none" role="presentation"></svg></div>
+
   <header class="head">
     <div class="eyebrow"><span>LAB RECORD · 生物组</span><span>2026</span></div>
     <h1>培养记录</h1>
-    <div class="helix-wrap" aria-hidden="true"><svg id="helix" viewBox="0 0 300 66" role="presentation"></svg></div>
+    <div class="helix-preview" aria-hidden="true"><svg id="helixTop" viewBox="0 0 300 56" role="presentation"></svg></div>
     <div class="no">No. <b>BIO-261206</b></div>
   </header>
 
@@ -254,13 +242,16 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
   </dl>
 
   <section class="letter">
-    <p class="reveal">老师，生日快乐。</p>
-    <p class="reveal">我十月升班走了，这份记录来得有点晚。</p>
-    <p class="reveal">我记得您桌子旁边老围着一圈人。我一般挑人少的时候去——人一多，站那儿也说不上话，怪尴尬的。</p>
-    <p class="reveal">升班以后，就没什么理由再去了。现在我在 11 班，一切都好。</p>
-    <p class="reveal">只是偶尔还会想起 17 班那一年——我在您那儿，挺好的。</p>
-    <p class="reveal">祝您身体好。也祝您那张桌子旁边，永远不缺人。</p>
-    <p class="sign reveal"><span>—— 初</span><small>2026.12.06</small></p>
+    <p class="para lead">老师，生日快乐。</p>
+    <p class="para">我十月升班走了，这份记录来得有点晚。</p>
+    <p class="para">我记得您桌子旁边老围着一圈人。我一般挑人少的时候去——人一多，站那儿也说不上话，怪尴尬的。</p>
+    <p class="para">升班以后，就没什么理由再去了。现在我在 11 班，一切都好。</p>
+    <p class="para">只是偶尔还会想起 17 班那一年——我在您那儿，挺好的。</p>
+    <p class="para last">祝您身体好。也祝您那张桌子旁边，永远不缺人。</p>
+    <div class="sign">
+      <span class="name">—— 初</span>
+      <span class="date">2026.12.06</span>
+    </div>
   </section>
 
   <footer class="egg">
@@ -270,6 +261,7 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
     </p>
     <p class="out" id="out" aria-live="polite"></p>
     <p class="note" id="note" hidden>标准遗传密码表，一个密码子对应一个氨基酸。</p>
+    <span class="egg-count">8 CODONS</span>
   </footer>
 
 </main>
@@ -279,38 +271,86 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
   "use strict";
   var doc = document.documentElement;
   var params = new URLSearchParams(location.search);
-  var instant = params.has("static") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var instant = params.has("static") || reduce;
   var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
 
-  /* ---- 双螺旋 ---- */
-  (function helix(){
-    var svg = document.getElementById("helix");
+  /* ---------- 顶部小螺旋 ---------- */
+  function drawHelix(svg, W, H, amp, periods, rungs){
     if (!svg) return;
-    var W = 300, H = 66, AMP = 12.5, PERIODS = 2.4, STEPS = 200;
-    var top = [], bot = [];
-    for (var i = 0; i <= STEPS; i++){
-      var t = i / STEPS, x = t * W, ang = t * PERIODS * Math.PI * 2;
-      var s = Math.sin(ang);
-      top.push([x, H / 2 - s * AMP]);
-      bot.push([x, H / 2 + s * AMP]);
+    var steps = 160, top = [], bot = [], i, t, x, s;
+    for (i = 0; i <= steps; i++){
+      t = i / steps; x = t * W; s = Math.sin(t * periods * Math.PI * 2);
+      top.push([x, H/2 - s*amp]); bot.push([x, H/2 + s*amp]);
     }
     var d = function(pts){
-      return "M" + pts.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");
+      return "M" + pts.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join("L");
     };
-    var rungs = "";
-    for (var j = 0; j <= STEPS; j += 5){
-      var tt = j / STEPS, an = tt * PERIODS * Math.PI * 2;
-      var ab = Math.abs(Math.sin(an));
+    var lines = "", j, ab, an, tt;
+    for (j = 0; j <= steps; j += 5){
+      tt = j/steps; an = tt*periods*Math.PI*2; ab = Math.abs(Math.sin(an));
       if (ab < 0.16) continue;
-      rungs += '<line x1="' + top[j][0].toFixed(1) + '" y1="' + top[j][1].toFixed(1) +
-               '" x2="' + bot[j][0].toFixed(1) + '" y2="' + bot[j][1].toFixed(1) +
-               '" opacity="' + (0.14 + ab * 0.42).toFixed(2) + '"/>';
+      lines += '<line x1="'+top[j][0].toFixed(1)+'" y1="'+top[j][1].toFixed(1)+
+               '" x2="'+bot[j][0].toFixed(1)+'" y2="'+bot[j][1].toFixed(1)+
+               '" opacity="'+(0.12+ab*0.4).toFixed(2)+'"/>';
     }
-    svg.innerHTML = '<g stroke="currentColor" fill="none" stroke-width="1.1" stroke-linecap="round">' +
-                    rungs + '<path d="' + d(top) + '"/><path d="' + d(bot) + '"/></g>';
-  })();
+    svg.innerHTML = '<g stroke="currentColor" fill="none" stroke-width="1.1" stroke-linecap="round">'+
+                    lines+'<path d="'+d(top)+'"/><path d="'+d(bot)+'"/></g>';
+  }
+  drawHelix(document.getElementById("helixTop"), 300, 56, 11, 2.4, true);
 
-  /* ---- 逐行打字 ---- */
+  /* ---------- 中缝螺旋：随滚动逐段画出 ---------- */
+  var spineSvg = document.getElementById("spineSvg");
+  var sheet = document.querySelector(".sheet");
+  var spinePaths = [], spineLen = 1, raf = 0;
+
+  function buildSpine(){
+    if (!spineSvg || !sheet) return;
+    var H = Math.max(600, Math.round(sheet.offsetHeight));
+    var W = 150, A = 30, P = 300;
+    var step = 5, pts1 = [], pts2 = [], y, ph;
+    for (y = 0; y <= H; y += step){
+      ph = (y / P) * Math.PI * 2;
+      pts1.push([W/2 + Math.sin(ph)*A, y]);
+      pts2.push([W/2 - Math.sin(ph)*A, y]);
+    }
+    var d = function(pts){
+      return "M" + pts.map(function(p){ return p[0].toFixed(1)+" "+p[1].toFixed(1); }).join("L");
+    };
+    spineSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    spineSvg.innerHTML = '<g stroke="currentColor" fill="none" stroke-width="1">' +
+      '<path d="' + d(pts1) + '"/><path d="' + d(pts2) + '"/></g>';
+    spinePaths = [].slice.call(spineSvg.querySelectorAll("path"));
+    spineLen = spinePaths[0].getTotalLength() || 1;
+    spinePaths.forEach(function(p){
+      p.style.strokeDasharray = spineLen + " " + spineLen;
+      p.style.strokeDashoffset = spineLen;
+    });
+    paint();
+  }
+
+  function paint(){
+    raf = 0;
+    if (!sheet || !spinePaths.length) return;
+    var r = sheet.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var seen = Math.min(Math.max(vh * 0.55 - r.top, 0), r.height);
+    var p = reduce ? 1 : seen / r.height;
+    var off = spineLen * (1 - p);
+    spinePaths.forEach(function(el){ el.style.strokeDashoffset = off; });
+  }
+
+  function onScroll(){
+    if (raf) return;
+    raf = requestAnimationFrame(paint);
+  }
+
+  buildSpine();
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", function(){ clearTimeout(onScroll._t); onScroll._t = setTimeout(buildSpine, 180); });
+  if (window.ResizeObserver) new ResizeObserver(buildSpine).observe(sheet);
+
+  /* ---------- 逐行打字 ---------- */
   var rows = [].slice.call(document.querySelectorAll(".record dd[data-type]"));
   var resultEl = document.getElementById("result");
 
@@ -326,41 +366,50 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
       (function tick(){
         if (i >= text.length){ cur.remove(); return res(); }
         span.textContent += text.charAt(i++);
-        setTimeout(tick, speed + Math.random() * speed * 0.7);
+        setTimeout(tick, speed + Math.random()*speed*0.7);
       })();
     });
-  }
-
-  function arm(){
-    rows.forEach(function(dd){ dd.textContent = ""; });
-    if (resultEl) resultEl.innerHTML = "";
   }
 
   var started = false;
   async function run(){
     if (started) return;
     started = true;
-
     if (instant){
       rows.forEach(function(dd){ dd.textContent = dd.getAttribute("data-type"); });
-      document.body.classList.add("done");
+      document.querySelectorAll(".para").forEach(function(p){ p.classList.add("in"); });
       return;
     }
-
-    arm();
-    await sleep(260);
+    rows.forEach(function(dd){ dd.textContent = ""; });
+    if (resultEl) resultEl.innerHTML = "";
+    await sleep(280);
     for (var k = 0; k < rows.length; k++){
-      await type(rows[k], rows[k].getAttribute("data-type"), 33);
-      await sleep(170);
+      await type(rows[k], rows[k].getAttribute("data-type"), 30);
+      await sleep(150);
     }
-    await sleep(480);
+    await sleep(460);
     resultEl.innerHTML = '<span>读取中</span><i class="cursor"></i>';
-    await sleep(950);
+    await sleep(900);
     resultEl.innerHTML = '<span class="ok">读取完成</span>';
     resultEl.classList.add("done");
-    await sleep(420);
-    document.body.classList.add("done");
+    buildSpine();
   }
+
+  /* ---------- 段落随滚动浮现 ---------- */
+  (function reveal(){
+    var paras = [].slice.call(document.querySelectorAll(".para"));
+    if (instant || !("IntersectionObserver" in window)){
+      paras.forEach(function(p){ p.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {rootMargin:"0px 0px -10% 0px", threshold:0.08});
+    paras.forEach(function(p){ io.observe(p); });
+    setTimeout(function(){ paras.forEach(function(p){ p.classList.add("in"); }); }, 9000);
+  })();
 
   if (document.readyState === "loading"){
     document.addEventListener("DOMContentLoaded", run);
@@ -368,7 +417,7 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
     run();
   }
 
-  /* ---- 彩蛋：密码子 -> 氨基酸 ---- */
+  /* ---------- 彩蛋 ---------- */
   var CODONS = [["CAT","H"],["GCT","A"],["CCT","P"],["CCG","P"],["TAC","Y"],["GAT","D"],["GCA","A"],["TAT","Y"]];
   var seq = document.getElementById("seq");
   var out = document.getElementById("out");
@@ -377,7 +426,7 @@ body.done .reveal:nth-of-type(7){transition-delay:1.3s}
 
   async function decode(){
     if (decoding || !seq) return;
-    if (decoded){ seq.classList.toggle("lit-all"); return; }
+    if (decoded){ return; }
     decoding = true;
     var spans = [].slice.call(seq.querySelectorAll("span"));
     for (var i = 0; i < CODONS.length; i++){
